@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "png2svg-cad-agent"
+version = "0.1.0"
+description = "Deterministic architectural and structural engineering drawing raster-to-SVG vectorization engine for Tianchi 532537."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "baijl9924"}]
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=9.0",
+]
+
+[project.optional-dependencies]
+cv = [
+    "opencv-python-headless>=4.8",
+    "scipy>=1.10",
+]
+ocr = [
+    "pytesseract>=0.3.10",
+]
+rapidocr = [
+    "rapidocr-onnxruntime>=1.3",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+png2svg = "png2svg_cad.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
