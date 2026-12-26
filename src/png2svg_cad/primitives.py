@@ -1059,7 +1059,7 @@ def extract_primitives(
 ) -> Tuple[List[LinePrimitive], List[ArcPrimitive], List[CirclePrimitive], np.ndarray]:
     """Extract regularized CAD lines, arcs, and circles from preprocessed masks."""
     scale = float(prep.thresholds.get("scale", 1.0))
-    min_r = max(5.0, 5.0 * min(scale, 1.5))
+    min_r = max(6.5, 6.5 * min(scale, 1.5))
     max_r = float(min(prep.width, prep.height)) * 0.42
 
     skel_line = zhang_suen_thin(prep.linework_mask)

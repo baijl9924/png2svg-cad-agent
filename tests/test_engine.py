@@ -174,7 +174,12 @@ def test_end_to_end_arch_and_struct_and_dark_cad() -> None:
         res = vectorize_array(gray, rgb)
         assert res.validation.valid, res.validation.fatal_errors
         assert not res.validation.warnings
-        assert len(res.doc.circles) == 7
+        assert len(res.doc.circles) == len(case.ref_doc.circles)
+        for rc in case.ref_doc.circles:
+            assert any(
+                abs(pc.cx - rc.cx) <= 3.5 and abs(pc.cy - rc.cy) <= 3.5 and abs(pc.r - rc.r) <= 3.5
+                for pc in res.doc.circles
+            ), f"Missing bubble circle ({rc.cx}, {rc.cy}, r={rc.r}) in {case.case_id}"
 
         proxy = evaluate_against_reference(res.doc, case.ref_doc, tolerance_px=4.0)
         assert proxy.primitive_f1 >= 0.96
