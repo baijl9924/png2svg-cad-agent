@@ -14,7 +14,13 @@ from .preprocess import load_image, preprocess_image
 from .primitives import extract_primitives
 from .schema import VectorDocument, to_svg
 from .semantics import SemanticRefiner, classify_semantics
-from .validator import RasterMetrics, ValidationReport, evaluate_rasters, rasterize_doc, validate_svg
+from .validator import (
+    RasterMetrics,
+    ValidationReport,
+    evaluate_rasters,
+    rasterize_doc,
+    validate_svg,
+)
 
 
 @dataclass
